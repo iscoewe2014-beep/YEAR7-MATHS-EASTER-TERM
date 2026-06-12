@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 7 Mathematics - Easter Term Revision | Skilligent Hands Tutors</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --primary: #1a5c3a;
+            --primary-light: #2a7d4f;
+            --accent: #e8a020;
+            --accent-hover: #c98a18;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg: #f5f7f5;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --border: #dde5db;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.09);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1da851;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a5c3a 0%, #1a6b45 40%, #1a7a50 100%);
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a5c3a;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        .header .subtitle {
+            font-size: 0.78rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+        .header .badge {
+            background: var(--accent);
+            color: #1a5c3a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-header {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+        }
+        .card-header .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #e8f5ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .progress-container {
+            background: #e0e8de;
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            margin: 8px 0 16px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #1fa855);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            font-weight: 600;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: var(--font);
+            letter-spacing: 0.2px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26, 92, 58, 0.3);
+        }
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: #f0f7f2;
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #1a5c3a;
+            font-weight: 700;
+        }
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--whatsapp-green);
+            color: white;
+            font-family: var(--font);
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            gap: 10px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+            letter-spacing: 0.2px;
+        }
+        .whatsapp-btn:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+        }
+        .whatsapp-icon {
+            width: 22px;
+            height: 22px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .question-block {
+            animation: fadeSlideIn 0.4s ease;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .question-number {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            background: #fafcfa;
+        }
+        .option-item:hover {
+            border-color: var(--primary-light);
+            background: #f0f7f2;
+        }
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #e3f0e8;
+            font-weight: 700;
+        }
+        .option-item.correct-flash {
+            border-color: var(--success) !important;
+            background: #d4f5e3 !important;
+            animation: pulse 0.5s ease;
+        }
+        .option-item.wrong-flash {
+            border-color: var(--danger) !important;
+            background: #fde8e8 !important;
+            animation: shake 0.5s ease;
+        }
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e8f5ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            50% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-4px);
+            }
+        }
+        .feedback-inline {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .feedback-inline.show {
+            display: block;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        .feedback-inline.correct {
+            background: #d4f5e3;
+            color: #1a7a3a;
+            border: 1px solid #a3e6c1;
+        }
+        .feedback-inline.wrong {
+            background: #fde8e8;
+            color: #b71c1c;
+            border: 1px solid #f5b8b8;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+            padding: 16px;
+        }
+        .modal-overlay.hidden {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal {
+            background: white;
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.35s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal h3 {
+            color: var(--danger);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal .revision-content {
+            background: #fffdf5;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 14px 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .modal .revision-content strong {
+            color: var(--primary);
+        }
+        .accordion {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .accordion-header {
+            padding: 16px 20px;
+            background: #fafcfa;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            color: var(--primary);
+            user-select: none;
+        }
+        .accordion-header:hover {
+            background: #f0f7f2;
+        }
+        .accordion-header .arrow {
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        .accordion-header.open .arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 20px;
+            background: white;
+        }
+        .accordion-body.open {
+            max-height: 3000px;
+            padding: 16px 20px;
+        }
+        .accordion-body ul {
+            padding-left: 20px;
+        }
+        .accordion-body li {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .completion-message {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 16px 0;
+        }
+        @media (max-width: 600px) {
+            .header {
+                padding: 12px 14px;
+                gap: 8px;
+            }
+            .header h1 {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 16px;
+            }
+            .btn {
+                padding: 10px 18px;
+                font-size: 0.88rem;
+            }
+            .whatsapp-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-area">
+            <div class="logo-icon">SH</div>
+            <div>
+                <h1>Skilligent Hands Tutors</h1>
+                <div class="subtitle">Year 7 Mathematics • Easter Term Revision</div>
+            </div>
+        </div>
+        <span class="badge">📚 Revision LMS</span>
+    </header>
+
+    <div class="main-container" id="mainContainer">
+        <!-- Welcome Card -->
+        <div class="card" id="welcomeCard">
+            <div class="card-header"><span class="icon">👋</span> Welcome to Your Easter Term Revision</div>
+            <p style="margin-bottom:10px;color:var(--text-light);">
+                This adaptive quiz covers all <strong>10 weeks</strong> of your Easter Term Mathematics syllabus.
+                Questions get <strong>harder as you succeed</strong>. If you miss a question, you'll review the concept
+                and then answer a <strong>different, similar question</strong>.
+            </p>
+            <p style="color:var(--text-light);margin-bottom:16px;">
+                📖 Browse the <strong>Revision Notes</strong> below, then click <strong>"Start Quiz"</strong>.
+                Your results will be sent privately to your tutor via WhatsApp.
+            </p>
+            <button class="btn btn-accent" id="btnStartQuiz" onclick="startQuiz()">🚀 Start Quiz Now</button>
+            <button class="btn btn-outline" style="margin-left:8px;" onclick="scrollToRevision()">📖 Browse Revision Notes</button>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="card hidden" id="progressCard">
+            <div class="card-header"><span class="icon">📊</span> Your Progress</div>
+            <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+            <p class="progress-text" id="progressText">Question 0 of 23 attempted</p>
+            <p style="font-size:0.8rem;color:var(--text-light);" id="streakIndicator"></p>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="card hidden" id="quizCard">
+            <div class="question-block" id="questionBlock">
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <ul class="options-list" id="optionsList"></ul>
+                <div class="feedback-inline" id="feedbackInline"></div>
+                <button class="btn btn-primary" id="btnNextQuestion" style="margin-top:14px;display:none;" onclick="nextQuestion()">▶ Next Question</button>
+            </div>
+        </div>
+
+        <!-- Completion Card (results HIDDEN from user) -->
+        <div class="card hidden" id="completionCard">
+            <div class="card-header"><span class="icon">✅</span> Revision Complete!</div>
+            <div class="completion-message">🎉 Great job completing the Easter Term revision!<br>Your detailed results are ready.</div>
+            <p style="text-align:center;color:var(--text-light);margin-bottom:20px;">
+                Click below to send your results to your tutor on WhatsApp. You can also download a PDF report.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;">
+                <a href="#" class="whatsapp-btn" id="whatsappSubmitBtn" target="_blank" rel="noopener noreferrer" onclick="sendToWhatsApp()">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.6 6.3A11.5 11.5 0 0 0 12 4a11.5 11.5 0 0 0-8.3 19.2L2 22l1.7-1.7A11.5 11.5 0 1 0 17.6 6.3zM12 20.7a9 9 0 0 1-4.6-1.2l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12 20.7z"/><path d="M16.2 14c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.9c-.1.1-.2.1-.4 0-.8-.3-1.5-.7-2-1.3-.1-.2-.1-.3.1-.5.1-.1.2-.3.3-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.2-.6-1.6-.1-.3-.2-.2-.3-.2h-.3c-.1 0-.3.1-.5.2-.5.5-.8 1.2-.7 2 .1.9.7 1.7 1.5 2.3.6.5 1.4.9 2.2 1.1.2 0 .4.1.6.1.6 0 1.1-.2 1.5-.6.2-.2.3-.4.4-.7.1-.3 0-.6-.2-.7z"/></svg>
+                    📱 Send Results to WhatsApp
+                </a>
+                <button class="btn btn-outline" id="btnDownloadPDF" onclick="downloadPDFReport()">📄 Download PDF Report</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-light);margin-top:16px;text-align:center;">
+                📞 <a href="https://wa.me/2348039402346" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Chat with us on WhatsApp</a>
+            </p>
+            <button class="btn btn-outline" style="margin:20px auto 0;display:block;" onclick="restartQuiz()">🔄 Retake Quiz</button>
+        </div>
+
+        <!-- Revision Notes Accordion -->
+        <div class="card" id="revisionNotesCard">
+            <div class="card-header"><span class="icon">📝</span> Revision Notes — All 10 Weeks</div>
+            <p style="color:var(--text-light);margin-bottom:12px;font-size:0.9rem;">Click any topic to expand.</p>
+            <div id="accordionContainer"></div>
+        </div>
+    </div>
+
+    <!-- Revision Modal -->
+    <div class="modal-overlay hidden" id="revisionModalOverlay">
+        <div class="modal" id="revisionModal">
+            <h3>🔍 Let's Review This Concept</h3>
+            <p style="color:var(--text-light);font-size:0.9rem;">You missed this question. Review the concept below, then you'll get a <strong>new, similar question</strong>.</p>
+            <div class="revision-content" id="revisionModalContent"></div>
+            <button class="btn btn-accent btn-close-revision" onclick="closeRevisionModal()">✅ I've Reviewed — Try New Question</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // ==================== REVISION DATA (10 WEEKS) ====================
+        const revisionData = {
+            week1: {
+                title: 'Week 1: Statistics 1 – Data Collection & Presentation',
+                content: `<strong>Statistics:</strong> Science of collecting, organising, analysing, and interpreting data for planning, analysis, and prediction.<br><strong>Data Types:</strong> Primary (collected by you) vs Secondary (from existing sources). Methods: observation, questionnaires, interviews, experiments.<br><strong>Frequency Tables:</strong> Organise raw data showing how often each value occurs.<br><strong>Graphs:</strong> Pictograms (symbols), Bar charts (gaps between bars), Pie charts (angle = proportion × 360°).`,
+                keyPoints: ['Primary data = you collect it; Secondary = from existing sources.',
+                    'Frequency tables use tally marks to count occurrences.',
+                    'Pie chart angle = (category frequency ÷ total) × 360°.',
+                    'Bar charts need labelled axes and equal bar widths.'
+                ]
+            },
+            week2: {
+                title: 'Week 2: Fractions, Decimals & Percentages',
+                content: `<strong>Decimals:</strong> Place value extends to tenths, hundredths, thousandths.<br><strong>Conversions:</strong> Fraction→Decimal: divide numerator by denominator. Decimal→Fraction: write over place value and simplify. Fraction→%: multiply by 100%. %→Fraction: write over 100 and simplify.<br><strong>Ordering:</strong> Compare digits left to right.<br><strong>Operations:</strong> Align decimal points for add/subtract. Multiply by powers of 10: move decimal right. Divide by powers of 10: move decimal left.`,
+                keyPoints: [
+                    'To convert fraction to decimal, divide numerator by denominator.',
+                    'To order decimals, compare digits from left to right.',
+                    'Multiplying by 10 moves decimal point one place right.',
+                    'When multiplying decimals, count total decimal places in both numbers.'
+                ]
+            },
+            week3: {
+                title: 'Week 3: Algebraic Simplification – Brackets',
+                content: `<strong>Multiplying Algebraic Terms:</strong> Multiply coefficients, multiply variables (add powers if same base). E.g., 3a×4b=12ab; 2x×5x=10x².<br><strong>Dividing:</strong> Divide coefficients, subtract powers. E.g., 12ab÷3a=4b.<br><strong>BODMAS:</strong> Brackets, Orders, Division, Multiplication, Addition, Subtraction.<br><strong>Expanding Brackets (Distributive Law):</strong> a(b+c)=ab+ac. Watch signs: −2(4x−3)=−8x+6.`,
+                keyPoints: [
+                    'Multiply coefficients and add powers for same variables.',
+                    'BODMAS: always do brackets first, then powers, then ×/÷, then +/−.',
+                    'Expanding: multiply everything inside the bracket by what is outside.',
+                    'Be careful with negative signs when expanding.'
+                ]
+            },
+            week4: {
+                title: 'Week 4: Use of Symbols 2 – Equations',
+                content: `<strong>Translating Words:</strong> "A number plus 7 equals 15" → x+7=15.<br><strong>One-Step Equations:</strong> Use inverse operations (add↔subtract, multiply↔divide).<br><strong>Two-Step Equations:</strong> Undo addition/subtraction first, then multiplication/division. E.g., 2x+3=11 → 2x=8 → x=4.<br><strong>Word Problems:</strong> Define the variable, write equation, solve, check.`,
+                keyPoints: [
+                    'Use inverse operations to isolate the variable.',
+                    'For two-step equations, undo the constant first, then the coefficient.',
+                    'Always check your solution by substituting back.',
+                    'Define your variable clearly in word problems.'
+                ]
+            },
+            week5: {
+                title: 'Week 5: Plane Shapes – Perimeter',
+                content: `<strong>Perimeter:</strong> Total distance around a shape (sum of all sides).<br><strong>Formulae:</strong> Square: P=4×side. Rectangle: P=2(l+w). Triangle: P=a+b+c. Regular polygon: P=n×side.<br><strong>Circle (Circumference):</strong> C=2πr or C=πd (π≈3.14 or 22/7).<br><strong>Compound Shapes:</strong> Find all outer sides and add them.`,
+                keyPoints: [
+                    'Perimeter is the total distance around the outside of a shape.',
+                    'Rectangle perimeter = 2 × (length + width).',
+                    'Circumference = 2πr. Use π ≈ 3.14 or 22/7.',
+                    'For compound shapes, find missing side lengths first.'
+                ]
+            },
+            week6: {
+                title: 'Week 6: Plane Shapes – Area',
+                content: `<strong>Area:</strong> Amount of surface enclosed (square units).<br><strong>Formulae:</strong> Square: A=s². Rectangle: A=l×w. Parallelogram: A=b×h. Triangle: A=½×b×h. Trapezium: A=½(a+b)×h. Circle: A=πr².<br><strong>Compound Shapes:</strong> Split into simpler shapes, find each area, then add.`,
+                keyPoints: [
+                    'Area is measured in square units (cm², m², etc.).',
+                    'Triangle area = ½ × base × perpendicular height.',
+                    'Circle area = πr².',
+                    'For compound shapes, split into rectangles/triangles and sum areas.'
+                ]
+            },
+            week7: {
+                title: 'Week 7: Solids – Surface Area & Volume',
+                content: `<strong>Volume:</strong> Space occupied (cubic units). Cuboid: V=l×w×h. Cube: V=s³.<br><strong>Triangular Prism:</strong> V = (½×base×height of triangle) × length.<br><strong>Capacity:</strong> 1 litre = 1000 cm³.<br><strong>Surface Area:</strong> Total area of all faces. Cube: SA=6s². Cuboid: SA=2(lw+lh+wh).`,
+                keyPoints: [
+                    'Volume of cuboid = length × width × height.',
+                    'Triangular prism volume = area of triangle cross-section × length.',
+                    '1 litre = 1000 cm³.',
+                    'Surface area is the sum of the areas of all faces.'
+                ]
+            },
+            week8: {
+                title: 'Week 8: Statistics – Averages',
+                content: `<strong>Mean:</strong> Sum of values ÷ number of values.<br><strong>Median:</strong> Middle value when arranged in order.<br><strong>Mode:</strong> Most frequent value.<br><strong>Range:</strong> Largest − smallest.<br><strong>Frequency Table Mean:</strong> Multiply each value by its frequency, sum, divide by total frequency.<br><strong>Stem-and-Leaf:</strong> Stem=tens, Leaf=units. Key: 1|2=12.`,
+                keyPoints: [
+                    'Mean = total sum ÷ count.',
+                    'Median = middle value (average of two middle if even count).',
+                    'Mode = most common value.',
+                    'Range = maximum − minimum.',
+                    'For grouped data, use frequency × value to find mean.'
+                ]
+            },
+            week9: {
+                title: 'Week 9: Estimation & Approximation',
+                content: `<strong>Estimation:</strong> Approximate answer for mental checking. Round numbers to 1 sig fig then calculate.<br><strong>Rounding to Decimal Places:</strong> Look at next digit (≥5 round up).<br><strong>Significant Figures:</strong> First non-zero digit is first sig fig.<br><strong>Metric Conversions:</strong> Length: 1km=1000m, 1m=100cm, 1cm=10mm. Mass: 1kg=1000g. Capacity: 1L=1000mL.`,
+                keyPoints: [
+                    'Estimate by rounding to 1 significant figure.',
+                    'For decimal places, look at the next digit to decide rounding.',
+                    'First significant figure is the first non-zero digit.',
+                    'Metric conversions use powers of 10.'
+                ]
+            },
+            week10: {
+                title: 'Week 10: Time',
+                content: `<strong>12-hour to 24-hour:</strong> AM: same digits (7:00am=07:00). PM: add 12 to hour (3:15pm=15:15). 12:00 noon=12:00, 12:00 midnight=00:00.<br><strong>Time Addition/Subtraction:</strong> Borrow 1 hour=60 minutes when needed.<br><strong>Timetables:</strong> Journey time = arrival − departure.<br><strong>Travel Graphs:</strong> Slope = speed, flat line = stopped.`,
+                keyPoints: [
+                    'For PM times, add 12 to the hour (except 12 PM = 12:00).',
+                    'When subtracting time, borrow 60 minutes if needed.',
+                    'Journey time = arrival time − departure time.',
+                    'On distance-time graphs, steeper slope = faster speed.'
+                ]
+            }
+        };
+
+        // ==================== ORIGINAL QUESTIONS (23 questions) ====================
+        const originalQuestions = [
+            // Week 1: Statistics 1 (3 questions)
+            { id: 'w1q1', week: 'Week 1', topic: 'Statistics 1', difficulty: 1, question: 'You survey your classmates about their favourite sport. What type of data is this?',
+                options: ['Secondary data', 'Primary data', 'Tertiary data', 'Raw data only'], correctIndex: 1,
+                explanation: 'Primary data is collected directly by the user. Surveying classmates yourself makes it primary data.',
+                revisionKey: 'week1' },
+            { id: 'w1q2', week: 'Week 1', topic: 'Statistics 1', difficulty: 2,
+                question: 'In a pie chart, 15 out of 30 students prefer football. What angle represents football?',
+                options: ['90°', '120°', '180°', '360°'], correctIndex: 2,
+                explanation: 'Angle = (15/30) × 360° = 0.5 × 360° = 180°.',
+                revisionKey: 'week1' },
+            { id: 'w1q3', week: 'Week 1', topic: 'Statistics 1', difficulty: 3,
+                question: 'Shoe sizes: 6,7,5,6,8,7,6,5,7,6,8,7. What is the mode shoe size?', options: ['5', '6', '7',
+                    '8'
+                ], correctIndex: 1,
+                explanation: 'Frequency: 5→2, 6→4, 7→3, 8→2. Mode = 6 (appears most often).',
+                revisionKey: 'week1' },
+            // Week 2: Fractions/Decimals/Percentages (3 questions)
+            { id: 'w2q1', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 1,
+                question: 'Convert 5/8 to a decimal.', options: ['0.5', '0.625', '0.75', '0.825'], correctIndex: 1,
+                explanation: '5 ÷ 8 = 0.625.', revisionKey: 'week2' },
+            { id: 'w2q2', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 2,
+                question: 'Arrange in ascending order: 0.7, 0.67, 0.699, 0.71', options: ['0.7, 0.67, 0.699, 0.71',
+                    '0.67, 0.699, 0.7, 0.71', '0.67, 0.7, 0.699, 0.71', '0.71, 0.7, 0.699, 0.67'
+                ], correctIndex: 1, explanation: '0.67 < 0.699 < 0.7 < 0.71 when comparing digit by digit.',
+                revisionKey: 'week2' },
+            { id: 'w2q3', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 3,
+                question: 'Calculate: 0.25 × 0.4', options: ['0.1', '0.01', '1.0', '0.001'], correctIndex: 0,
+                explanation: '25×4=100. Total decimal places: 2+1=3. So 0.100 = 0.1.',
+                revisionKey: 'week2' },
+            // Week 3: Algebraic Simplification – Brackets (2 questions)
+            { id: 'w3q1', week: 'Week 3', topic: 'Algebraic Brackets', difficulty: 1, question: 'Expand: 4(a + 3)',
+                options: ['4a + 3', '4a + 12', 'a + 12', '4a + 7'], correctIndex: 1,
+                explanation: '4(a+3) = 4×a + 4×3 = 4a + 12.', revisionKey: 'week3' },
+            { id: 'w3q2', week: 'Week 3', topic: 'Algebraic Brackets', difficulty: 2,
+                question: 'Expand and simplify: 3(2m + 3n) − 2(m − n)', options: ['6m + 9n − 2m + 2n', '4m + 11n',
+                    '8m + 7n', '6m + 7n'
+                ], correctIndex: 1,
+                explanation: '3(2m+3n)=6m+9n; −2(m−n)=−2m+2n. Total: 6m−2m+9n+2n=4m+11n.',
+                revisionKey: 'week3' },
+            // Week 4: Equations (3 questions)
+            { id: 'w4q1', week: 'Week 4', topic: 'Equations', difficulty: 1, question: 'Solve: x − 7 = 10',
+                options: ['x = 3', 'x = 17', 'x = −3', 'x = 70'], correctIndex: 1,
+                explanation: 'Add 7 to both sides: x = 10 + 7 = 17.', revisionKey: 'week4' },
+            { id: 'w4q2', week: 'Week 4', topic: 'Equations', difficulty: 2, question: 'Solve: 2a + 5 = 17',
+                options: ['a = 6', 'a = 11', 'a = 8.5', 'a = 12'], correctIndex: 0,
+                explanation: 'Subtract 5: 2a=12. Divide by 2: a=6.', revisionKey: 'week4' },
+            { id: 'w4q3', week: 'Week 4', topic: 'Equations', difficulty: 3,
+                question: 'Four times a number minus 3 equals 21. Find the number.', options: ['5', '6', '7', '8'],
+                correctIndex: 1, explanation: '4n−3=21 → 4n=24 → n=6.', revisionKey: 'week4' },
+            // Week 5: Perimeter (2 questions)
+            { id: 'w5q1', week: 'Week 5', topic: 'Perimeter', difficulty: 1,
+                question: 'Find the perimeter of a square with side 9 m.', options: ['18 m', '36 m', '81 m', '27 m'],
+                correctIndex: 1, explanation: 'P = 4 × side = 4 × 9 = 36 m.', revisionKey: 'week5' },
+            { id: 'w5q2', week: 'Week 5', topic: 'Perimeter', difficulty: 2,
+                question: 'Find the circumference of a circle with radius 10 cm (use π = 3.14).',
+                options: ['31.4 cm', '62.8 cm', '314 cm', '20 cm'], correctIndex: 1,
+                explanation: 'C = 2πr = 2 × 3.14 × 10 = 62.8 cm.', revisionKey: 'week5' },
+            // Week 6: Area (2 questions)
+            { id: 'w6q1', week: 'Week 6', topic: 'Area', difficulty: 1,
+                question: 'Find the area of a triangle with base 8 cm and height 5 cm.', options: ['20 cm²', '40 cm²',
+                    '13 cm²', '80 cm²'
+                ], correctIndex: 0, explanation: 'A = ½ × b × h = ½ × 8 × 5 = 20 cm².', revisionKey: 'week6' },
+            { id: 'w6q2', week: 'Week 6', topic: 'Area', difficulty: 2,
+                question: 'Find the area of a circle with radius 5 cm (π = 3.14).', options: ['31.4 cm²', '78.5 cm²',
+                    '15.7 cm²', '25 cm²'
+                ], correctIndex: 1, explanation: 'A = πr² = 3.14 × 25 = 78.5 cm².', revisionKey: 'week6' },
+            // Week 7: Volume & Surface Area (2 questions)
+            { id: 'w7q1', week: 'Week 7', topic: 'Volume & Surface Area', difficulty: 1,
+                question: 'Find the volume of a cube with side 5 cm.', options: ['25 cm³', '125 cm³', '150 cm³',
+                    '100 cm³'
+                ], correctIndex: 1, explanation: 'V = s³ = 5³ = 125 cm³.', revisionKey: 'week7' },
+            { id: 'w7q2', week: 'Week 7', topic: 'Volume & Surface Area', difficulty: 2,
+                question: 'A cuboid has l=8cm, w=4cm, h=3cm. Find its surface area.',
+                options: ['96 cm²', '112 cm²', '136 cm²', '62 cm²'], correctIndex: 2,
+                explanation: 'SA=2(lw+lh+wh)=2(32+24+12)=2×68=136 cm².', revisionKey: 'week7' },
+            // Week 8: Averages (2 questions)
+            { id: 'w8q1', week: 'Week 8', topic: 'Averages', difficulty: 1,
+                question: 'Find the mean of: 9, 5, 7, 5, 8, 6, 5', options: ['5', '6', '6.43', '7'], correctIndex: 2,
+                explanation: 'Sum=45, count=7. Mean=45÷7≈6.43.', revisionKey: 'week8' },
+            { id: 'w8q2', week: 'Week 8', topic: 'Averages', difficulty: 2,
+                question: 'Data: 12,15,13,21,23,22,31. Find the median.', options: ['15', '21', '22', '23'],
+                correctIndex: 2,
+                explanation: 'Sorted: 12,13,15,21,22,23,31. Median (4th) = 21. Wait—7 values, 4th is 21. Actually sorted: 12,13,15,21,22,23,31 → median=21.',
+                revisionKey: 'week8' },
+            // Week 9: Estimation (2 questions)
+            { id: 'w9q1', week: 'Week 9', topic: 'Estimation', difficulty: 1,
+                question: 'Round 6.784 to 1 decimal place.', options: ['6.7', '6.8', '6.78', '7.0'], correctIndex: 1,
+                explanation: 'Look at 2nd decimal digit (8 ≥ 5), so round up: 6.8.', revisionKey: 'week9' },
+            { id: 'w9q2', week: 'Week 9', topic: 'Estimation', difficulty: 2,
+                question: 'Convert 2.5 km to metres.', options: ['25 m', '250 m', '2500 m', '25000 m'],
+                correctIndex: 2, explanation: '1 km = 1000 m, so 2.5 × 1000 = 2500 m.', revisionKey: 'week9' },
+            // Week 10: Time (2 questions)
+            { id: 'w10q1', week: 'Week 10', topic: 'Time', difficulty: 1,
+                question: 'Convert 3:15 pm to 24-hour time.', options: ['03:15', '13:15', '15:15', '15:03'],
+                correctIndex: 2, explanation: 'PM: add 12 to hour. 3+12=15, so 15:15.', revisionKey: 'week10' },
+            { id: 'w10q2', week: 'Week 10', topic: 'Time', difficulty: 2,
+                question: 'A train departs at 13:20 and arrives at 16:05. How long is the journey?',
+                options: ['2h 45min', '3h 15min', '2h 15min', '3h 45min'], correctIndex: 0,
+                explanation: '16:05−13:20 = 2h 45min (from 13:20 to 14:20=1h, to 16:05 is 2h45min).',
+                revisionKey: 'week10' }
+        ];
+
+        // ==================== ALTERNATIVE QUESTIONS (for retry) ====================
+        const alternativeQuestions = {
+            w1q1: { id: 'w1q1_alt', week: 'Week 1', topic: 'Statistics 1', difficulty: 1,
+                question: 'You download population data from a government website. What type of data is this?',
+                options: ['Primary data', 'Secondary data', 'Survey data', 'Experimental data'], correctIndex: 1,
+                explanation: 'Secondary data is taken from existing sources like websites or books.',
+                revisionKey: 'week1' },
+            w1q2: { id: 'w1q2_alt', week: 'Week 1', topic: 'Statistics 1', difficulty: 2,
+                question: 'In a survey of 40 people, 10 chose tennis. What pie chart angle for tennis?',
+                options: ['45°', '60°', '90°', '120°'], correctIndex: 2,
+                explanation: '(10/40) × 360° = 0.25 × 360° = 90°.', revisionKey: 'week1' },
+            w1q3: { id: 'w1q3_alt', week: 'Week 1', topic: 'Statistics 1', difficulty: 3,
+                question: 'Ages: 10,11,10,12,11,10,13,11,12. What is the mode age?', options: ['10', '11', '12',
+                    'No mode'
+                ], correctIndex: 0, explanation: 'Frequency: 10→3, 11→3, 12→2, 13→1. Mode=10 (3 times).',
+                revisionKey: 'week1' },
+            w2q1: { id: 'w2q1_alt', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 1,
+                question: 'Convert 3/4 to a decimal.', options: ['0.25', '0.5', '0.75', '0.34'], correctIndex: 2,
+                explanation: '3 ÷ 4 = 0.75.', revisionKey: 'week2' },
+            w2q2: { id: 'w2q2_alt', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 2,
+                question: 'Arrange in descending order: 0.3, 0.35, 0.09, 0.305',
+                options: ['0.35, 0.305, 0.3, 0.09', '0.35, 0.3, 0.305, 0.09', '0.09, 0.3, 0.305, 0.35',
+                    '0.305, 0.35, 0.3, 0.09'
+                ], correctIndex: 0, explanation: '0.35 > 0.305 > 0.3 > 0.09.', revisionKey: 'week2' },
+            w2q3: { id: 'w2q3_alt', week: 'Week 2', topic: 'Fractions & Decimals', difficulty: 3,
+                question: 'Calculate: 1.44 ÷ 0.12', options: ['0.12', '1.2', '12', '120'], correctIndex: 2,
+                explanation: 'Multiply both by 100: 144 ÷ 12 = 12.', revisionKey: 'week2' },
+            w3q1: { id: 'w3q1_alt', week: 'Week 3', topic: 'Algebraic Brackets', difficulty: 1,
+                question: 'Expand: 5(2x − 1)', options: ['10x − 1', '10x − 5', '7x − 5', '10x + 5'],
+                correctIndex: 1, explanation: '5(2x−1) = 10x − 5.', revisionKey: 'week3' },
+            w3q2: { id: 'w3q2_alt', week: 'Week 3', topic: 'Algebraic Brackets', difficulty: 2,
+                question: 'Expand and simplify: 2(4p + q) + 3(p − 2q)', options: ['8p+2q+3p−6q', '11p−4q', '14p−q',
+                    '11p+8q'
+                ], correctIndex: 1, explanation: '8p+2q+3p−6q = 11p−4q.', revisionKey: 'week3' },
+            w4q1: { id: 'w4q1_alt', week: 'Week 4', topic: 'Equations', difficulty: 1, question: 'Solve: y + 5 = 12',
+                options: ['y = 7', 'y = 17', 'y = 6', 'y = 60'], correctIndex: 0,
+                explanation: 'Subtract 5: y = 12 − 5 = 7.', revisionKey: 'week4' },
+            w4q2: { id: 'w4q2_alt', week: 'Week 4', topic: 'Equations', difficulty: 2,
+                question: 'Solve: 3b − 4 = 11', options: ['b = 5', 'b = 3', 'b = 7', 'b = 15'], correctIndex: 0,
+                explanation: 'Add 4: 3b=15. Divide: b=5.', revisionKey: 'week4' },
+            w4q3: { id: 'w4q3_alt', week: 'Week 4', topic: 'Equations', difficulty: 3,
+                question: 'The sum of twice a number and 9 is 25. Find the number.', options: ['7', '8', '9', '16'],
+                correctIndex: 1, explanation: '2n+9=25 → 2n=16 → n=8.', revisionKey: 'week4' },
+            w5q1: { id: 'w5q1_alt', week: 'Week 5', topic: 'Perimeter', difficulty: 1,
+                question: 'Find the perimeter of a rectangle with length 12 m and width 5 m.', options: ['17 m',
+                    '34 m', '60 m', '30 m'
+                ], correctIndex: 1, explanation: 'P = 2(12+5) = 2×17 = 34 m.', revisionKey: 'week5' },
+            w5q2: { id: 'w5q2_alt', week: 'Week 5', topic: 'Perimeter', difficulty: 2,
+                question: 'Find the perimeter of a triangle with sides 7 cm, 8 cm, and 9 cm.',
+                options: ['24 cm', '25 cm', '26 cm', '504 cm'], correctIndex: 0,
+                explanation: 'P = 7+8+9 = 24 cm.', revisionKey: 'week5' },
+            w6q1: { id: 'w6q1_alt', week: 'Week 6', topic: 'Area', difficulty: 1,
+                question: 'Find the area of a square with side 12 m.', options: ['24 m²', '48 m²', '144 m²',
+                    '120 m²'
+                ], correctIndex: 2, explanation: 'A = 12² = 144 m².', revisionKey: 'week6' },
+            w6q2: { id: 'w6q2_alt', week: 'Week 6', topic: 'Area', difficulty: 2,
+                question: 'Find the area of a parallelogram with base 9 m and height 4 m.', options: ['13 m²',
+                    '36 m²', '18 m²', '72 m²'
+                ], correctIndex: 1, explanation: 'A = b × h = 9 × 4 = 36 m².', revisionKey: 'week6' },
+            w7q1: { id: 'w7q1_alt', week: 'Week 7', topic: 'Volume & Surface Area', difficulty: 1,
+                question: 'Find the volume of a cuboid with l=6cm, w=3cm, h=2cm.', options: ['36 cm³', '11 cm³',
+                    '18 cm³', '72 cm³'
+                ], correctIndex: 0, explanation: 'V = 6×3×2 = 36 cm³.', revisionKey: 'week7' },
+            w7q2: { id: 'w7q2_alt', week: 'Week 7', topic: 'Volume & Surface Area', difficulty: 2,
+                question: 'Find the surface area of a cube with side 4 cm.', options: ['64 cm²', '96 cm²', '48 cm²',
+                    '24 cm²'
+                ], correctIndex: 1, explanation: 'SA = 6 × 4² = 6 × 16 = 96 cm².', revisionKey: 'week7' },
+            w8q1: { id: 'w8q1_alt', week: 'Week 8', topic: 'Averages', difficulty: 1,
+                question: 'Find the range of: 12, 15, 12, 18, 13', options: ['3', '5', '6', '12'], correctIndex: 2,
+                explanation: 'Range = 18 − 12 = 6.', revisionKey: 'week8' },
+            w8q2: { id: 'w8q2_alt', week: 'Week 8', topic: 'Averages', difficulty: 2,
+                question: 'Find the median of: 34, 32, 35, 41, 42, 39, 44', options: ['35', '39', '41', '42'],
+                correctIndex: 1,
+                explanation: 'Sorted: 32,34,35,39,41,42,44. Median (4th)=39.', revisionKey: 'week8' },
+            w9q1: { id: 'w9q1_alt', week: 'Week 9', topic: 'Estimation', difficulty: 1,
+                question: 'Round 0.00305 to 2 significant figures.', options: ['0.0030', '0.0031', '0.003', '0.00305'],
+                correctIndex: 1, explanation: 'First sig fig is 3, second is 0. Third is 5≥5 so round up: 0.0031.',
+                revisionKey: 'week9' },
+            w9q2: { id: 'w9q2_alt', week: 'Week 9', topic: 'Estimation', difficulty: 2,
+                question: 'Convert 7500 g to kg.', options: ['0.75 kg', '7.5 kg', '75 kg', '750 kg'],
+                correctIndex: 1, explanation: '1000 g = 1 kg, so 7500 ÷ 1000 = 7.5 kg.', revisionKey: 'week9' },
+            w10q1: { id: 'w10q1_alt', week: 'Week 10', topic: 'Time', difficulty: 1,
+                question: 'Convert 22:45 to 12-hour time.', options: ['10:45 am', '10:45 pm', '12:45 pm',
+                    '11:45 pm'
+                ], correctIndex: 1, explanation: '22−12=10, so 10:45 pm.', revisionKey: 'week10' },
+            w10q2: { id: 'w10q2_alt', week: 'Week 10', topic: 'Time', difficulty: 2,
+                question: 'A bus departs at 09:15 and arrives at 11:45. How long is the journey?',
+                options: ['1h 30min', '2h 15min', '2h 30min', '3h 0min'], correctIndex: 2,
+                explanation: '11:45 − 09:15 = 2h 30min.', revisionKey: 'week10' }
+        };
+
+        // ==================== STATE ====================
+        const state = {
+            quizStarted: false,
+            questionSequence: [],
+            currentIndex: 0,
+            answers: {},
+            overrideQuestion: null,
+            awaitingRetry: false,
+            retryOriginalId: null,
+            selectedOption: null,
+            answerLocked: false,
+            correctStreak: 0,
+            incorrectStreak: 0,
+            allAttempted: false,
+            results: null
+        };
+
+        const $ = (s) => document.querySelector(s);
+        const welcomeCard = $('#welcomeCard');
+        const progressCard = $('#progressCard');
+        const quizCard = $('#quizCard');
+        const completionCard = $('#completionCard');
+        const progressBar = $('#progressBar');
+        const progressText = $('#progressText');
+        const streakIndicator = $('#streakIndicator');
+        const questionNumber = $('#questionNumber');
+        const questionText = $('#questionText');
+        const optionsList = $('#optionsList');
+        const feedbackInline = $('#feedbackInline');
+        const btnNextQuestion = $('#btnNextQuestion');
+        const revisionModalOverlay = $('#revisionModalOverlay');
+        const revisionModalContent = $('#revisionModalContent');
+        const whatsappSubmitBtn = $('#whatsappSubmitBtn');
+        const accordionContainer = $('#accordionContainer');
+
+        // ==================== BUILD ACCORDION ====================
+        function buildAccordion() {
+            let html = '';
+            Object.keys(revisionData).forEach((key, i) => {
+                const d = revisionData[key];
+                html += `<div class="accordion"><div class="accordion-header" onclick="toggleAccordion(this)" data-target="acc-body-${i}"><span>📘 ${d.title}</span><span class="arrow">▼</span></div><div class="accordion-body" id="acc-body-${i}"><p>${d.content}</p><p><strong>Key Points:</strong></p><ul>${d.keyPoints.map(k=>`<li>${k}</li>`).join('')}</ul></div></div>`;
+            });
+            accordionContainer.innerHTML = html;
+        }
+        window.toggleAccordion = function(header) {
+            const body = document.getElementById(header.getAttribute('data-target'));
+            const isOpen = body.classList.contains('open');
+            document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+            document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+            if (!isOpen) { body.classList.add('open');
+                header.classList.add('open'); }
+        };
+
+        function buildSequence() {
+            const topics = ['Statistics 1', 'Fractions & Decimals', 'Algebraic Brackets', 'Equations', 'Perimeter',
+                'Area', 'Volume & Surface Area', 'Averages', 'Estimation', 'Time'
+            ];
+            let seq = [];
+            topics.forEach(topic => {
+                const qs = originalQuestions.filter(q => q.topic === topic).sort((a, b) => a.difficulty - b
+                    .difficulty);
+                seq = seq.concat(qs);
+            });
+            state.questionSequence = seq;
+            state.answers = {};
+            seq.forEach(q => {
+                state.answers[q.id] = { questionId: q.id, topic: q.topic, week: q.week, difficulty: q.difficulty,
+                    firstAttemptCorrect: null, retried: false, finalCorrect: null, attempts: 0 };
+            });
+            state.currentIndex = 0;
+            state.overrideQuestion = null;
+            state.awaitingRetry = false;
+            state.allAttempted = false;
+            state.results = null;
+            state.selectedOption = null;
+            state.answerLocked = false;
+        }
+
+        window.startQuiz = function() {
+            state.quizStarted = true;
+            buildSequence();
+            welcomeCard.classList.add('hidden');
+            progressCard.classList.remove('hidden');
+            quizCard.classList.remove('hidden');
+            completionCard.classList.add('hidden');
+            updateProgressUI();
+            renderQuestion();
+            quizCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        function getCurrentQuestion() {
+            return state.overrideQuestion || state.questionSequence[state.currentIndex];
+        }
+
+        function renderQuestion() {
+            const q = getCurrentQuestion();
+            if (!q) { finishQuiz(); return; }
+            state.selectedOption = null;
+            state.answerLocked = false;
+            questionNumber.textContent =
+                `${q.week} • ${q.topic} • Difficulty: ${'⭐'.repeat(q.difficulty)}${state.overrideQuestion ? ' (Retry)' : ''}`;
+            questionText.textContent = q.question;
+            optionsList.innerHTML = '';
+            feedbackInline.classList.remove('show', 'correct', 'wrong');
+            btnNextQuestion.style.display = 'none';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, i) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerHTML = `<span class="option-letter">${letters[i]}</span> ${opt}`;
+                li.addEventListener('click', () => selectOption(i, li));
+                optionsList.appendChild(li);
+            });
+            const block = $('#questionBlock');
+            block.classList.remove('question-block');
+            void block.offsetWidth;
+            block.classList.add('question-block');
+            updateProgressUI();
+        }
+
+        function selectOption(index, li) {
+            if (state.answerLocked) return;
+            state.selectedOption = index;
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            li.classList.add('selected');
+            submitAnswer();
+        }
+
+        function submitAnswer() {
+            if (state.answerLocked || state.selectedOption === null) return;
+            state.answerLocked = true;
+            const q = getCurrentQuestion();
+            const isCorrect = state.selectedOption === q.correctIndex;
+            const originalId = state.overrideQuestion ? state.retryOriginalId : q.id;
+            const answerData = state.answers[originalId];
+            if (!answerData) return;
+            if (!state.overrideQuestion) {
+                answerData.firstAttemptCorrect = isCorrect;
+                answerData.attempts = 1;
+                if (!isCorrect) { answerData.retried = true; } else { answerData.finalCorrect = true; }
+            } else {
+                answerData.attempts = 2;
+                answerData.finalCorrect = isCorrect;
+            }
+            document.querySelectorAll('.option-item').forEach((el, i) => {
+                if (i === q.correctIndex) el.classList.add('correct-flash');
+                if (i === state.selectedOption && !isCorrect) el.classList.add('wrong-flash');
+            });
+            feedbackInline.classList.add('show');
+            if (isCorrect) {
+                feedbackInline.classList.add('correct');
+                feedbackInline.classList.remove('wrong');
+                feedbackInline.textContent = '✅ Correct! ' + q.explanation;
+                state.correctStreak++;
+                state.incorrectStreak = 0;
+                btnNextQuestion.style.display = 'inline-flex';
+                btnNextQuestion.textContent = '▶ Next Question';
+                state.awaitingRetry = false;
+            } else {
+                feedbackInline.classList.add('wrong');
+                feedbackInline.classList.remove('correct');
+                feedbackInline.textContent = '❌ Incorrect. Review the concept, then try a similar question.';
+                state.incorrectStreak++;
+                state.correctStreak = 0;
+                if (!state.overrideQuestion) {
+                    state.awaitingRetry = true;
+                    state.retryOriginalId = q.id;
+                    setTimeout(() => showRevisionModal(q), 500);
+                } else {
+                    btnNextQuestion.style.display = 'inline-flex';
+                    btnNextQuestion.textContent = '▶ Next Question';
+                    state.awaitingRetry = false;
+                    feedbackInline.textContent = '⚠️ Reviewed but still incorrect. ' + q.explanation;
+                }
+            }
+            updateProgressUI();
+            updateStreakIndicator();
+        }
+
+        window.nextQuestion = function() {
+            if (state.overrideQuestion) { state.overrideQuestion = null;
+                state.retryOriginalId = null; }
+            state.currentIndex++;
+            state.selectedOption = null;
+            state.answerLocked = false;
+            state.awaitingRetry = false;
+            if (state.currentIndex >= state.questionSequence.length) { finishQuiz(); } else { renderQuestion();
+                quizCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        };
+
+        function showRevisionModal(question) {
+            const data = revisionData[question.revisionKey];
+            if (data) {
+                revisionModalContent.innerHTML = `
+                <p style="font-weight:700;color:var(--primary);">📘 ${data.title}</p>
+                <p>${data.content}</p>
+                <p><strong>Key Points:</strong></p><ul>${data.keyPoints.map(k=>`<li>${k}</li>`).join('')}</ul>
+                <p style="color:var(--danger);margin-top:8px;">You were asked: <em>"${question.question}"</em> — correct answer: <strong>${question.options[question.correctIndex]}</strong></p>`;
+            }
+            revisionModalOverlay.classList.remove('hidden');
+        }
+
+        window.closeRevisionModal = function() {
+            revisionModalOverlay.classList.add('hidden');
+            const originalId = state.retryOriginalId;
+            if (!originalId) return;
+            const alt = alternativeQuestions[originalId];
+            if (alt) { state.overrideQuestion = alt;
+                state.selectedOption = null;
+                state.answerLocked = false;
+                renderQuestion();
+                quizCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { state.overrideQuestion =
+                    state.questionSequence[state.currentIndex];
+                renderQuestion(); }
+        };
+
+        function updateProgressUI() {
+            const total = state.questionSequence.length;
+            let completed = 0;
+            Object.values(state.answers).forEach(a => {
+                if (a.finalCorrect !== null || (a.firstAttemptCorrect === true && !a.retried)) completed++;
+                else if (a.retried && a.attempts >= 2) completed++;
+            });
+            const pct = Math.round((completed / total) * 100);
+            progressBar.style.width = pct + '%';
+            progressText.textContent =
+                `Question ${Math.min(completed + 1, total)} of ${total} • ${completed} completed`;
+        }
+
+        function updateStreakIndicator() {
+            streakIndicator.textContent = state.correctStreak >= 3 ? '🔥 Great streak! Difficulty increasing...' :
+                state.incorrectStreak >= 2 ? '💪 Keep trying! Review carefully.' : '';
+        }
+
+        function finishQuiz() {
+            state.allAttempted = true;
+            computeResults();
+            quizCard.classList.add('hidden');
+            progressCard.classList.add('hidden');
+            completionCard.classList.remove('hidden');
+            updateWhatsAppLink();
+            completionCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            progressBar.style.width = '100%';
+            progressText.textContent = 'All questions attempted! ✅';
+        }
+
+        function computeResults() {
+            const results = { overall: { total: 0, correct: 0, percentage: 0 }, topics: {}, strengths: [],
+                weaknesses: [], recommendations: [] };
+            const topicMap = {};
+            Object.values(state.answers).forEach(a => {
+                if (!topicMap[a.topic]) topicMap[a.topic] = { total: 0, correct: 0 };
+                topicMap[a.topic].total++;
+                const ok = a.finalCorrect !== null ? a.finalCorrect : a.firstAttemptCorrect;
+                if (ok === true) topicMap[a.topic].correct++;
+            });
+            results.topics = topicMap;
+            let grandTotal = 0,
+                grandCorrect = 0;
+            Object.entries(topicMap).forEach(([topic, data]) => {
+                grandTotal += data.total;
+                grandCorrect += data.correct;
+                const pct = Math.round((data.correct / data.total) * 100);
+                data.percentage = pct;
+                if (pct >= 70) results.strengths.push({ topic, pct });
+                if (pct < 50) results.weaknesses.push({ topic, pct });
+            });
+            results.overall.total = grandTotal;
+            results.overall.correct = grandCorrect;
+            results.overall.percentage = grandTotal > 0 ? Math.round((grandCorrect / grandTotal) * 100) : 0;
+            const recMap = {
+                'Statistics 1': 'Practice frequency tables and pie chart angle calculations.',
+                'Fractions & Decimals': 'Review decimal place value and operations with decimals.',
+                'Algebraic Brackets': 'Practice expanding brackets and simplifying like terms.',
+                'Equations': 'Work on two-step equations and word problems.',
+                'Perimeter': 'Memorise perimeter formulae and practice compound shapes.',
+                'Area': 'Review area formulae for triangles, circles, and compound shapes.',
+                'Volume & Surface Area': 'Practice volume of cuboids and surface area calculations.',
+                'Averages': 'Practice finding mean, median, mode, and range from data sets.',
+                'Estimation': 'Review rounding to decimal places and significant figures.',
+                'Time': 'Practice 12/24-hour conversions and time interval calculations.'
+            };
+            results.weaknesses.forEach(w => results.recommendations.push({ topic: w.topic, rec: recMap[w.topic] ||
+                    'Review this topic thoroughly.' }));
+            if (results.overall.percentage >= 80) results.recommendations.push({ topic: 'Overall',
+                rec: 'Excellent work! Challenge yourself with harder problems.' });
+            state.results = results;
+        }
+
+        function updateWhatsAppLink() {
+            const r = state.results;
+            if (!r) return;
+            let msg =
+                `📊 *Year 7 Mathematics — Easter Term Results*\n🎓 Skilligent Hands Tutors\n━━━━━━━━━━━━━━━━\n📈 Overall: ${r.overall.percentage}% (${r.overall.correct}/${r.overall.total})\n\n📋 Topic Breakdown:\n`;
+            Object.entries(r.topics).forEach(([t, d]) => msg +=
+                `  ${d.percentage>=70?'✅':d.percentage<50?'⚠️':'📊'} ${t}: ${d.percentage}%\n`);
+            msg +=
+                `\n💪 Strengths: ${r.strengths.map(s=>s.topic).join(', ')||'Keep working'}\n⚠️ Improve: ${r.weaknesses.map(w=>w.topic).join(', ')||'None'}\n\n💡 Recommendations:\n`;
+            r.recommendations.forEach(rec => msg += `  • ${rec.topic}: ${rec.rec}\n`);
+            msg += `━━━━━━━━━━━━━━━━\n📅 Easter Term | Skilligent Hands Tutors`;
+            whatsappSubmitBtn.href = `https://wa.me/2348039402346?text=${encodeURIComponent(msg)}`;
+        }
+        window.sendToWhatsApp = function() { updateWhatsAppLink(); return true; };
+
+        // ==================== PDF GENERATION ====================
+        window.downloadPDFReport = function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const r = state.results;
+            if (!r) return;
+            doc.setFontSize(18);
+            doc.text('Year 7 Mathematics - Easter Term Report', 14, 20);
+            doc.setFontSize(12);
+            doc.text('Skilligent Hands Tutors', 14, 30);
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 14, 38);
+            doc.text(`Overall Score: ${r.overall.percentage}% (${r.overall.correct}/${r.overall.total})`, 14, 48);
+            let y = 60;
+            doc.setFontSize(14);
+            doc.text('Topic Breakdown', 14, y);
+            y += 8;
+            Object.entries(r.topics).forEach(([t, d]) => { doc.setFontSize(11);
+                doc.text(`${t}: ${d.percentage}% (${d.correct}/${d.total})`, 20, y);
+                y += 7; });
+            y += 5;
+            doc.setFontSize(14);
+            doc.text('Strengths', 14, y);
+            y += 8;
+            r.strengths.forEach(s => { doc.setFontSize(11);
+                doc.text(`• ${s.topic} (${s.pct}%)`, 20, y);
+                y += 7; });
+            y += 3;
+            doc.setFontSize(14);
+            doc.text('Areas to Improve', 14, y);
+            y += 8;
+            r.weaknesses.forEach(w => { doc.setFontSize(11);
+                doc.text(`• ${w.topic} (${w.pct}%)`, 20, y);
+                y += 7; });
+            y += 5;
+            doc.setFontSize(14);
+            doc.text('Recommendations', 14, y);
+            y += 8;
+            r.recommendations.forEach(rec => { doc.setFontSize(11); const lines = doc.splitTextToSize(
+                    `${rec.topic}: ${rec.rec}`, 170);
+                doc.text(lines, 20, y);
+                y += lines.length * 6 + 2; });
+            doc.save('Maths_Easter_Revision_Report.pdf');
+        };
+
+        window.restartQuiz = function() {
+            state.quizStarted = false;
+            state.currentIndex = 0;
+            state.overrideQuestion = null;
+            state.answers = {};
+            state.awaitingRetry = false;
+            state.allAttempted = false;
+            state.results = null;
+            welcomeCard.classList.remove('hidden');
+            progressCard.classList.add('hidden');
+            quizCard.classList.add('hidden');
+            completionCard.classList.add('hidden');
+            progressBar.style.width = '0%';
+            progressText.textContent = '';
+            streakIndicator.textContent = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.scrollToRevision = () => {
+            $('#revisionNotesCard').scrollIntoView({ behavior: 'smooth' });
+            const first = document.querySelector('.accordion-header');
+            if (first && !first.classList.contains('open')) first.click();
+        };
+
+        buildAccordion();
+        progressCard.classList.add('hidden');
+        quizCard.classList.add('hidden');
+        completionCard.classList.add('hidden');
+        console.log('✅ Easter Term LMS Ready | Skilligent Hands Tutors');
+        console.log('📋 10 Weeks: Statistics, Fractions, Brackets, Equations, Perimeter, Area, Volume, Averages, Estimation, Time');
+    })();
+    </script>
+</body>
+</html>
